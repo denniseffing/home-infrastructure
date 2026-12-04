@@ -29,7 +29,7 @@ spec:
       random_page_cost: "1.1"
   resources:
     requests:
-      cpu: 10m
+      cpu: 50m
       memory: 128Mi
     limits:
       memory: 192Mi
