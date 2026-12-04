@@ -119,6 +119,12 @@ spec:
       failureThreshold: 3
 
     extraEnvVars:
+      BRAVE_SEARCH_API_KEY:
+        valueFrom:
+          secretKeyRef:
+            name: openwebui-backends
+            key: BRAVE_SEARCH_API_KEY
+      BYPASS_WEB_SEARCH_WEB_LOADER: "true"
       DATABASE_URL:
         valueFrom:
           secretKeyRef:
@@ -130,6 +136,7 @@ spec:
       ENABLE_LOGIN_FORM: "false"
       ENABLE_PERSISTENT_CONFIG: "false"
       ENABLE_SIGNUP: "false"
+      ENABLE_WEB_SEARCH: "true"
       OAUTH_CODE_CHALLENGE_METHOD: S256
       OAUTH_UPDATE_PICTURE_ON_LOGIN: "true"
       OPENID_REDIRECT_URI: https://chat.internal.denniseffing.de/oauth/oidc/login/callback
@@ -145,6 +152,7 @@ spec:
       S3_ADDRESSING_STYLE: path
       UVICORN_WORKERS: "1"
       VECTOR_DB: pgvector
+      WEB_SEARCH_ENGINE: brave_llm_context
       WEBUI_SECRET_KEY:
         valueFrom:
           secretKeyRef:
