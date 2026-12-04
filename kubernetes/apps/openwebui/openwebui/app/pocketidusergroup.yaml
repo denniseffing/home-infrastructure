@@ -1,0 +1,11 @@
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDUserGroup
+metadata:
+  name: openwebui-users
+spec:
+  users:
+    userRefs:
+      - name: denniseffing
+        namespace: pocket-id
+      - name: janinefelten
+        namespace: pocket-id

@@ -61,11 +61,12 @@ spec:
     - name: openwebui-valkey
     - name: garage
     - name: external-secrets-stores
+    - name: pocket-id
   path: kubernetes/apps/openwebui/openwebui/app
   prune: true
   sourceRef:
     kind: GitRepository
     name: flux-system
-  wait: false
+  wait: true
   interval: 30m
-  timeout: 5m
+  timeout: 15m

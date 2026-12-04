@@ -1,0 +1,12 @@
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDOIDCClient
+metadata:
+  name: openwebui
+spec:
+  allowedUserGroups:
+    - name: openwebui-users
+  callbackUrls:
+    - https://chat.internal.denniseffing.de/oauth/oidc/login/callback
+  clientID: openwebui
+  name: Open WebUI
+  pkceEnabled: true

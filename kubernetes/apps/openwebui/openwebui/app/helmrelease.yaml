@@ -1,0 +1,153 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: openwebui
+spec:
+  interval: 30m
+  chartRef:
+    kind: OCIRepository
+    name: openwebui
+  install:
+    timeout: 15m
+    remediation:
+      retries: 3
+  upgrade:
+    timeout: 15m
+    cleanupOnFail: true
+    remediation:
+      strategy: rollback
+      retries: 3
+  dependsOn:
+    - name: openwebui-valkey
+      namespace: openwebui
+    - name: garage
+      namespace: garage
+  values:
+    fullnameOverride: openwebui
+    workload:
+      kind: Deployment
+    strategy:
+      type: Recreate
+    replicaCount: 1
+    image:
+      repository: ghcr.io/open-webui/open-webui
+      tag: v0.13.5-slim@sha256:f5c36d2d6c39fa6dac100ef6907d741b9571ab3d7be2368a06fa6fc13c35e25f
+    ollama:
+      enabled: false
+    pipelines:
+      enabled: false
+    terminals:
+      enabled: false
+    tika:
+      enabled: false
+
+    openaiBaseApiUrl: https://router.eu.requesty.ai/v1
+    openaiApiKeyExistingSecret: openwebui-backends
+    openaiApiKeyExistingSecretKey: OPENAI_API_KEY
+
+    websocket:
+      enabled: true
+      manager: redis
+      redis:
+        enabled: false
+      existingSecret: openwebui-backends
+      existingSecretKey: REDIS_URL
+
+    copyAppData:
+      # The slim image ships /app/backend/data empty, so the chart's default
+      # `cp data/*` finds nothing to glob and the init container fails.
+      command: [cp, -Rn, /app/backend/data/., /tmp/app-data/]
+
+    persistence:
+      enabled: false # /app/backend/data uses an emptyDir
+      provider: s3
+      s3:
+        bucket: openwebui
+        region: garage
+        endpointUrl: http://garage.garage.svc.cluster.local:3900
+        accessKeyExistingSecret: openwebui-backends
+        accessKeyExistingAccessKey: S3_ACCESS_KEY_ID
+        secretKeyExistingSecret: openwebui-backends
+        secretKeyExistingSecretKey: S3_SECRET_ACCESS_KEY
+
+    sso:
+      enabled: true
+      enableSignup: true # Create accounts on first OIDC login.
+      oidc:
+        enabled: true
+        clientId: openwebui
+        clientExistingSecret: openwebui-oidc-credentials
+        clientExistingSecretKey: client_secret
+        providerUrl: https://auth.internal.denniseffing.de/.well-known/openid-configuration
+        providerName: Pocket ID
+
+    route:
+      enabled: true
+      hostnames:
+        - chat.internal.denniseffing.de
+      parentRefs:
+        - name: envoy-internal
+          namespace: network
+          sectionName: https
+
+    resources:
+      requests:
+        cpu: 200m
+        memory: 768Mi
+      limits:
+        memory: 2Gi
+
+    startupProbe:
+      httpGet:
+        path: /health
+        port: http
+      periodSeconds: 10
+      timeoutSeconds: 5
+      failureThreshold: 60
+    readinessProbe:
+      httpGet:
+        path: /ready
+        port: http
+      periodSeconds: 10
+      timeoutSeconds: 5
+    livenessProbe:
+      httpGet:
+        path: /health
+        port: http
+      periodSeconds: 30
+      timeoutSeconds: 5
+      failureThreshold: 3
+
+    extraEnvVars:
+      DATABASE_URL:
+        valueFrom:
+          secretKeyRef:
+            name: openwebui-postgres-app
+            key: uri
+      DEFAULT_USER_ROLE: user
+      ENABLE_DB_MIGRATIONS: "true"
+      ENABLE_LOCAL_WEB_FETCH: "true"
+      ENABLE_LOGIN_FORM: "false"
+      ENABLE_PERSISTENT_CONFIG: "false"
+      ENABLE_SIGNUP: "false"
+      OAUTH_CODE_CHALLENGE_METHOD: S256
+      OAUTH_UPDATE_PICTURE_ON_LOGIN: "true"
+      OPENID_REDIRECT_URI: https://chat.internal.denniseffing.de/oauth/oidc/login/callback
+      PGVECTOR_CREATE_EXTENSION: "false"
+      RAG_EMBEDDING_ENGINE: openai
+      RAG_EMBEDDING_MODEL: openai/text-embedding-3-small
+      RAG_OPENAI_API_BASE_URL: https://router.eu.requesty.ai/v1
+      RAG_OPENAI_API_KEY:
+        valueFrom:
+          secretKeyRef:
+            name: openwebui-backends
+            key: RAG_OPENAI_API_KEY
+      S3_ADDRESSING_STYLE: path
+      UVICORN_WORKERS: "1"
+      VECTOR_DB: pgvector
+      WEBUI_SECRET_KEY:
+        valueFrom:
+          secretKeyRef:
+            name: openwebui-backends
+            key: WEBUI_SECRET_KEY
+      WEBUI_URL: https://chat.internal.denniseffing.de
