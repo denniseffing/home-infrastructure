@@ -32,8 +32,9 @@ spec:
       - pyroscope
       - asserts
     disableWrite: true
+    allowedHosts:
+      service: false
     extraArgs:
-      - "--allowed-hosts=grafana-mcp.internal.denniseffing.de"
       - "--transport=streamable-http"
       - "--metrics-address=:9090"
     metrics:
