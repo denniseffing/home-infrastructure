@@ -20,10 +20,13 @@ spec:
       buckets:
         - name: backup-dannytextores
           public: false
+        - name: openwebui
+          public: false
       extraCommands:
         # The chart adds grants but does not revoke existing ones.
         - bucket deny backup-dannytextores --key "$KEY_ID_DANNY" --owner
         - bucket set-quotas --max-size 100GiB backup-dannytextores
+        - bucket set-quotas --max-size 20GiB openwebui
       keys:
         admin:
           buckets:
@@ -43,6 +46,15 @@ spec:
           keyId: keyId
           secretKey: secretKey
           secretName: garage-danny
+        openwebui:
+          buckets:
+            - name: openwebui
+              owner: false
+              read: true
+              write: true
+          keyId: keyId
+          secretKey: secretKey
+          secretName: garage-openwebui
     deployment:
       replicaCount: 1
     extraResources:
@@ -91,7 +103,7 @@ spec:
           enabled: true
     persistence:
       data:
-        size: 100Gi
+        size: 150Gi
         storageClass: longhorn
       meta:
         size: 2Gi
