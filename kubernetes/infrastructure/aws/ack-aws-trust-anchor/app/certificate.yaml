@@ -15,5 +15,5 @@ spec:
     rotationPolicy: Always
   commonName: home-aws-trust-anchor
   duration: 8760h # 1 year
-  renewBefore: 360h # 15 days before expiry
+  renewBefore: 672h # 28 days before expiry
   secretName: aws-trust-anchor-cert
