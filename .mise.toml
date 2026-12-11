@@ -8,7 +8,7 @@ python = "3.13.18"
 pipx = "latest"
 uv = "0.13.12"
 
-ansible = "14.7.0"
+ansible = "15.1.0"
 "aqua:bitnami-labs/sealed-secrets" = "0.41.2"
 "aqua:fluxcd/flux2" = "2.10.2"
 "aqua:go-task/task" = "3.55.0"
