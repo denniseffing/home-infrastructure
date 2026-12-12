@@ -6,7 +6,7 @@ AWS_REGION = "eu-central-1"
 [tools]
 python = "3.13.18"
 pipx = "latest"
-uv = "0.13.12"
+uv = "0.13.14"
 
 ansible = "14.7.0"
 "aqua:bitnami-labs/sealed-secrets" = "0.41.2"
