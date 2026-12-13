@@ -30,7 +30,7 @@ spec:
     access: proxy
     url: http://loki-headless.monitoring.svc.cluster.local:3100
     jsonData:
-      maxLines: 250
+      maxLines: 5000
 ---
 apiVersion: grafana.integreatly.org/v1beta1
 kind: GrafanaDatasource
