@@ -17,6 +17,3 @@ spec:
     remediation:
       strategy: rollback
       retries: 3
-  values:
-    instance:
-      enabled: false
