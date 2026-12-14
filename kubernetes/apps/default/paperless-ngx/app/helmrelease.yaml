@@ -33,7 +33,7 @@ spec:
               PAPERLESS_OCR_LANGUAGE: "deu+eng"
               PAPERLESS_SOCIAL_AUTO_SIGNUP: "true"
               PAPERLESS_SUPERVISORD_WORKING_DIR: "/tmp"
-              PAPERLESS_TASK_WORKERS: "2"
+              PAPERLESS_TASK_WORKERS: "1"
               PAPERLESS_THREADS_PER_WORKER: "1"
               PAPERLESS_DB_TIMEOUT: "40"
               PAPERLESS_URL: "https://paperless.internal.denniseffing.de"
