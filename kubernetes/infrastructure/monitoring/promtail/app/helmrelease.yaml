@@ -19,6 +19,20 @@ spec:
     config:
       clients:
         - url: http://loki-headless.monitoring.svc.cluster.local:3100/loki/api/v1/push
+      snippets:
+        pipelineStages:
+          - cri: {}
+          - match:
+              selector: >-
+                {namespace="monitoring",app="gatus-sidecar",container="gatus"}
+                |= "[watchdog.executeEndpoint] Monitored"
+                |= "success=true; errors=0;"
+              stages:
+                - template:
+                    source: gatus_level
+                    template: info
+                - structured_metadata:
+                    detected_level: gatus_level
     resources:
       requests:
         cpu: 50m
