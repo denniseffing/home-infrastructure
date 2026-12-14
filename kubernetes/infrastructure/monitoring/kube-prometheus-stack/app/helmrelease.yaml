@@ -177,6 +177,11 @@ spec:
           - sourceLabels: [ "__name__" ]
             regex: (apiserver_response_sizes_bucket|apiserver_watch_events_sizes_bucket)
             action: drop
+          # Reduce Prometheus RAM usage by dropping unused, high-cardinality API-server histogram buckets.
+          # Keep their sums and counts so averages and observation rates remain available.
+          - sourceLabels: [ "__name__" ]
+            regex: apiserver_(request_body_size_bytes|storage_list_duration_seconds|watch_cache_initialization_duration_seconds|watch_cache_read_wait_seconds|watch_events_dispatch_duration_seconds|watch_list_duration_seconds)_bucket
+            action: drop
     kubeEtcd:
       enabled: true
       endpoints:
