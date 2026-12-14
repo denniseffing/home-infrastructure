@@ -4,7 +4,6 @@ metadata:
   name: pocket-id
 spec:
   appUrl: https://auth.internal.denniseffing.de
-  image: ghcr.io/pocket-id/pocket-id:v3.1.0@sha256:89d9e93bd17d938421e803efa8b36053586718e261dcb4417be010abb823d958
   encryptionKey:
     valueFrom:
       secretKeyRef:
@@ -16,6 +15,18 @@ spec:
         name: pocket-id-postgres-app
         key: uri
   fileBackend: database
+  image: ghcr.io/pocket-id/pocket-id:v3.1.0@sha256:89d9e93bd17d938421e803efa8b36053586718e261dcb4417be010abb823d958
+  podTemplate:
+    spec:
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - topologyKey: kubernetes.io/hostname
+              labelSelector:
+                matchLabels:
+                  app.kubernetes.io/name: pocket-id
+                  app.kubernetes.io/instance: pocket-id
+  replicas: 2
   resources:
     requests:
       cpu: 10m
