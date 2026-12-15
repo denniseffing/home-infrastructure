@@ -4,7 +4,7 @@ resources:
     memory: 190Mi
   limits:
     cpu: null
-    memory: 190Mi
+    memory: 256Mi
 
 serviceMonitor:
   create: true
