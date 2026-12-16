@@ -30,6 +30,8 @@ spec:
             env:
               TZ: Europe/Berlin
               SABNZBD__PORT: &port 80
+              SABNZBD__VERIFY_XFF_HEADER: "1"
+              SABNZBD__LOCAL_RANGES_ENTRIES: "10.0.0.0/8, 192.168.0.0/16"
               SABNZBD__HOST_WHITELIST_ENTRIES: >-
                 sabnzbd,
                 sabnzbd.default,
