@@ -26,6 +26,8 @@ spec:
               value: dbus
             - name: PRODUCTION_MODE
               value: "true"
+            - name: ENABLE_TEST_NET_DCL
+              value: "true"
           ports:
             - containerPort: 5580
               name: websocket
