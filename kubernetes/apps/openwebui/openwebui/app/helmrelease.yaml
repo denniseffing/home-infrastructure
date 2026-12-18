@@ -31,7 +31,7 @@ spec:
     replicaCount: 1
     image:
       repository: ghcr.io/open-webui/open-webui
-      tag: v0.14.1-slim@sha256:d8795598db8923655d8153385b4ed7dc2178782a0ae5362d92d5c903a16291fc
+      tag: v0.14.2-slim@sha256:47559367977a7e68ad67d1cb44680f578b87f619f2ea378cf7aa164bd7d7a482
     ollama:
       enabled: false
     pipelines:
